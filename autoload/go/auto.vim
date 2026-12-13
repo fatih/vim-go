@@ -94,7 +94,7 @@ let s:timer_id = 0
 " | 4 | false     | true          | configure the group                |
 function! go#auto#update_autocmd()
   let has_timer = get(b:, 'has_timer')
-  let should_enable = go#config#AutoTypeInfo() || go#config#AutoSameids()
+  let should_enable = isdirectory(expand('%:p:h')) && (go#config#AutoTypeInfo() || go#config#AutoSameids())
   if (!has_timer && !should_enable) || (has_timer && should_enable)
     return
   endif
